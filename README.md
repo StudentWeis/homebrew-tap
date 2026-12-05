@@ -1,4 +1,18 @@
-# Ropy Homebrew tap
+# StudentWeis Homebrew tap
+
+## CLI tools
+
+Install a CLI by its full formula name:
+
+```sh
+brew install studentweis/tap/coord
+brew install studentweis/tap/situ
+brew install studentweis/tap/mdref
+```
+
+These formulae install upstream binaries on Apple Silicon and Intel Macs, and on ARM64 and x86-64 Linux. The coord release workflow pushes its formula. This tap checks the latest stable situ and mdref releases every six hours; run the **Sync situ and mdref** workflow to update immediately. Each archive must have a SHA-256 digest.
+
+## Ropy
 
 Install the macOS clipboard manager from the official upstream release:
 

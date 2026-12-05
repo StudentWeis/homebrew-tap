@@ -1,0 +1,37 @@
+name: Test CLI formulae
+on:
+  pull_request:
+    paths:
+      - 'Formula/situ.rb'
+      - 'Formula/mdref.rb'
+      - '.github/workflows/test-cli.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: macos-15
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        formula: [situ, mdref]
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+      HOMEBREW_NO_ANALYTICS: '1'
+      FORMULA: ${{ matrix.formula }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Install candidate and test the installed executable
+        run: |
+          set -euo pipefail
+          test "$(brew --prefix)" = /opt/homebrew
+          brew tap studentweis/tap
+          cp "Formula/$FORMULA.rb" "$(brew --repo studentweis/tap)/Formula/$FORMULA.rb"
+          brew install "studentweis/tap/$FORMULA"
+          "$(brew --prefix "$FORMULA")/bin/$FORMULA" --version
+          brew test "studentweis/tap/$FORMULA"
