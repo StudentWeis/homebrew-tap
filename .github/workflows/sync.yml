@@ -1,0 +1,58 @@
+name: Sync tap
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      project:
+        description: Optional single project to sync (leave empty to sync all)
+        required: false
+        type: choice
+        options:
+          - ""
+          - coord
+          - situ
+          - mdref
+          - ropy
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-tap
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Sync stable formulae and casks
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROJECT: ${{ inputs.project || '' }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$PROJECT" ]]; then
+            python3 scripts/sync.py --project "$PROJECT"
+          else
+            python3 scripts/sync.py
+          fi
+      - name: Validate and push updates
+        run: |
+          set -euo pipefail
+          for file in Formula/*.rb Casks/*.rb; do
+            ruby -c "$file"
+          done
+          git add -- Formula/ Casks/
+          if git diff --cached --quiet; then
+            echo "All formulae and casks are current."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Sync stable formulae and casks'
+          git push origin HEAD:main

@@ -1,5 +1,5 @@
 class Coord < Formula
-  desc "Advisory coordination ledger, Git worktree integrator, and TUI dashboard for coding agents"
+  desc "Coordination ledger, Git worktree integrator, and TUI for coding agents"
   homepage "https://github.com/StudentWeis/coord"
   version "0.3.2"
   license any_of: ["MIT", "Apache-2.0"]

@@ -1,9 +1,12 @@
 name: Test CLI formulae
+
 on:
   pull_request:
     paths:
+      - 'Formula/coord.rb'
       - 'Formula/situ.rb'
       - 'Formula/mdref.rb'
+      - 'scripts/sync.py'
       - '.github/workflows/test-cli.yml'
   workflow_dispatch:
 
@@ -17,13 +20,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        formula: [situ, mdref]
+        formula: [coord, situ, mdref]
     env:
       HOMEBREW_NO_AUTO_UPDATE: '1'
       HOMEBREW_NO_ANALYTICS: '1'
       FORMULA: ${{ matrix.formula }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Install candidate and test the installed executable
