@@ -1,4 +1,5 @@
 """Render the tap's binary formulae from public stable GitHub releases."""
+import argparse
 import json
 import re
 import subprocess
@@ -58,9 +59,12 @@ end
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--project", choices=PROJECTS)
+    project = parser.parse_args().project
     updates = {}
-    for name, args in PROJECTS.items():
-        version, rendered = formula(name, *args)
+    for name in ([project] if project else PROJECTS):
+        version, rendered = formula(name, *PROJECTS[name])
         path = ROOT / "Formula" / f"{name}.rb"
         if path.exists():
             previous = path.read_text()
