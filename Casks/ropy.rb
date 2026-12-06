@@ -20,7 +20,7 @@ cask "ropy" do
   app "Ropy.app"
 
   # Cask moves the bundle to /Applications, outside the Homebrew prefix.
-  # Use Ropy's existing publisher marker to leave upgrades to Homebrew.
+  # Keep the marker until a Ropy release with Caskroom symlink detection ships.
   postflight_steps do
     touch "Ropy.app/Contents/.ropy-managed", base: :appdir
     # Unsigned releases: clear only this installed bundle's download quarantine.
