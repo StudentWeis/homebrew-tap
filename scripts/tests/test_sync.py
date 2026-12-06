@@ -82,6 +82,7 @@ class TapSyncTests(unittest.TestCase):
         self.assertIn('run "/usr/bin/xattr",', result.content)
         self.assertIn('args:         ["-r", "-d", "com.apple.quarantine", "{{appdir}}/Ropy.app"]', result.content)
         self.assertIn("must_succeed: true", result.content)
+        self.assertNotIn(".ropy-managed", result.content)
         self.assertNotIn("auto_updates true", result.content)
         self.assertNotIn("sudo:", result.content)
 

@@ -182,12 +182,9 @@ def render_ropy_cask(release: dict) -> SyncResult:
 
   app "Ropy.app"
 
-  # Cask moves the bundle to /Applications, outside the Homebrew prefix.
-  # Keep the marker until a Ropy release with Caskroom symlink detection ships.
+  # Unsigned releases: clear only this installed bundle's download quarantine.
+  # A missing attribute is harmless; other failures remain visible on stderr.
   postflight_steps do
-    touch "Ropy.app/Contents/.ropy-managed", base: :appdir
-    # Unsigned releases: clear only this installed bundle's download quarantine.
-    # A missing attribute is harmless; other failures remain visible on stderr.
     run "/usr/bin/xattr",
         args:         ["-r", "-d", "com.apple.quarantine", "{{{{appdir}}}}/Ropy.app"],
         must_succeed: true
