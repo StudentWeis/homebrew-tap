@@ -1,26 +1,26 @@
 class Mdref < Formula
   desc "Find and update Markdown file references"
   homepage "https://github.com/StudentWeis/mdref"
-  version "0.5.2"
+  version "0.6.0"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/StudentWeis/mdref/releases/download/0.5.2/mdref-aarch64-apple-darwin.tar.xz"
-      sha256 "9772b71364de77a373fdfa1fd3f1b85526543980fb3cc427df7aa4a4f512a57d"
+      url "https://github.com/StudentWeis/mdref/releases/download/0.6.0/mdref-aarch64-apple-darwin.tar.xz"
+      sha256 "0c8bf1620200e6c428eede3a2505c10e071dfb1a17130dfb8d85fe25efd7c411"
     else
-      url "https://github.com/StudentWeis/mdref/releases/download/0.5.2/mdref-x86_64-apple-darwin.tar.xz"
-      sha256 "d567d66195f8bb089d8ab352d0294273d9a47557bf08f53c41fa1a2c3a9fc19a"
+      url "https://github.com/StudentWeis/mdref/releases/download/0.6.0/mdref-x86_64-apple-darwin.tar.xz"
+      sha256 "13e59d639a0f1f15350dd36f95fc363fd16b11da632649b24e6e61ec8c704533"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/StudentWeis/mdref/releases/download/0.5.2/mdref-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "baef354bc6c66006354361ce6637d3668912b38fea31930564619c332d13bd20"
+      url "https://github.com/StudentWeis/mdref/releases/download/0.6.0/mdref-aarch64-unknown-linux-gnu.tar.xz"
+      sha256 "901aa436ca2e947e2a0e0fd2dbda6afd45f9baaf325eba90d584fae4c1672a76"
     else
-      url "https://github.com/StudentWeis/mdref/releases/download/0.5.2/mdref-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "486f09c27d3321fe8b8b8c86b227bea41c1403f42056b86f162af27134d1a1d6"
+      url "https://github.com/StudentWeis/mdref/releases/download/0.6.0/mdref-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "8287ac15cbf54cc010fdbd7c7f3ec9bff6ae87cb2eb42780c4015f4db9904b01"
     end
   end
 
