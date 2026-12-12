@@ -33,8 +33,8 @@ jobs:
         run: |
           set -euo pipefail
           test "$(brew --prefix)" = /opt/homebrew
-          brew tap studentweis/tap
-          cp "Formula/$FORMULA.rb" "$(brew --repo studentweis/tap)/Formula/$FORMULA.rb"
-          brew install "studentweis/tap/$FORMULA"
+          brew tap weihyo/tap
+          cp "Formula/$FORMULA.rb" "$(brew --repo weihyo/tap)/Formula/$FORMULA.rb"
+          brew install "weihyo/tap/$FORMULA"
           "$(brew --prefix "$FORMULA")/bin/$FORMULA" --version
-          brew test "studentweis/tap/$FORMULA"
+          brew test "weihyo/tap/$FORMULA"

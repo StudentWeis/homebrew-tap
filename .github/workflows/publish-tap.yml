@@ -9,7 +9,7 @@ on:
         type: string
     secrets:
       HOMEBREW_TAP_DEPLOY_KEY:
-        description: Write-enabled SSH deploy key for StudentWeis/homebrew-tap
+        description: Write-enabled SSH deploy key for weihyo/homebrew-tap
         required: true
 
 jobs:
@@ -24,7 +24,7 @@ jobs:
 
       - uses: actions/checkout@v7
         with:
-          repository: StudentWeis/homebrew-tap
+          repository: weihyo/homebrew-tap
           ref: main
           ssh-key: ${{ secrets.HOMEBREW_TAP_DEPLOY_KEY }}
 

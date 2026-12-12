@@ -74,7 +74,7 @@ class SyncResult:
 
 def fetch_latest_release(name: str) -> dict:
     output = subprocess.check_output(
-        ["gh", "api", f"repos/StudentWeis/{name}/releases/latest"],
+        ["gh", "api", f"repos/weihyo/{name}/releases/latest"],
         text=True,
     )
     return json.loads(output)
@@ -123,7 +123,7 @@ def render_formula(spec: FormulaSpec, release: dict) -> SyncResult:
             if cpu == "x86_64":
                 lines.append("    else")
             lines.extend([
-                f'      url "https://github.com/StudentWeis/{spec.name}/releases/download/{tag}/{filename}"',
+                f'      url "https://github.com/weihyo/{spec.name}/releases/download/{tag}/{filename}"',
                 f'      sha256 "{sha256}"',
             ])
         platforms.append("\n".join(lines + ["    end", "  end"]))
@@ -132,7 +132,7 @@ def render_formula(spec: FormulaSpec, release: dict) -> SyncResult:
     install_block = "\n".join(install_lines)
     content = f'''class {spec.name.capitalize()} < Formula
   desc "{spec.desc}"
-  homepage "https://github.com/StudentWeis/{spec.name}"
+  homepage "https://github.com/weihyo/{spec.name}"
   version "{version}"
   license {spec.license_expr}
 
@@ -168,10 +168,10 @@ def render_ropy_cask(release: dict) -> SyncResult:
   sha256 arm:   "{arm_sha}",
          intel: "{intel_sha}"
 
-  url "https://github.com/StudentWeis/ropy/releases/download/#{{version}}/ropy-#{{arch}}-apple-darwin.dmg"
+  url "https://github.com/weihyo/ropy/releases/download/#{{version}}/ropy-#{{arch}}-apple-darwin.dmg"
   name "Ropy"
   desc "Clipboard manager built with Rust and GPUI"
-  homepage "https://github.com/StudentWeis/ropy"
+  homepage "https://github.com/weihyo/ropy"
 
   livecheck do
     url :url
