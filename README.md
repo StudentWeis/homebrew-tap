@@ -1,13 +1,13 @@
-# StudentWeis Homebrew tap
+# weihyo Homebrew tap
 
 ## CLI tools
 
 Install a CLI by its full formula name:
 
 ```sh
-brew install studentweis/tap/coord
-brew install studentweis/tap/situ
-brew install studentweis/tap/mdref
+brew install weihyo/tap/coord
+brew install weihyo/tap/situ
+brew install weihyo/tap/mdref
 ```
 
 These formulae install upstream binaries on Apple Silicon and Intel Macs, and on ARM64 and x86-64 Linux. Each archive must have a published GitHub SHA-256 digest.
@@ -17,7 +17,7 @@ These formulae install upstream binaries on Apple Silicon and Intel Macs, and on
 Install the macOS clipboard manager from the official upstream release:
 
 ```sh
-brew install --cask studentweis/tap/ropy
+brew install --cask weihyo/tap/ropy
 ```
 
 Apple Silicon and Intel Macs use their respective DMGs. Upgrade with `brew upgrade --cask ropy`; Ropy's own updater is disabled for Cask installs. Uninstall with `brew uninstall --cask ropy`. Clipboard history and preferences are preserved.

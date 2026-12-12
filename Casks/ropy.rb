@@ -5,10 +5,10 @@ cask "ropy" do
   sha256 arm:   "bbce0d30a3571072d7b52286e82b4385eca0cbecdcd7aa7d5f632751cb4111f2",
          intel: "f0163869d9c49ae877d5a9af59cbe604edf3f5b22bb9a5ed29274e48e558b5a7"
 
-  url "https://github.com/StudentWeis/ropy/releases/download/#{version}/ropy-#{arch}-apple-darwin.dmg"
+  url "https://github.com/weihyo/ropy/releases/download/#{version}/ropy-#{arch}-apple-darwin.dmg"
   name "Ropy"
   desc "Clipboard manager built with Rust and GPUI"
-  homepage "https://github.com/StudentWeis/ropy"
+  homepage "https://github.com/weihyo/ropy"
 
   livecheck do
     url :url
