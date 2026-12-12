@@ -1,9 +1,9 @@
 cask "ropy" do
   arch arm: "aarch64", intel: "x86_64"
 
-  version "0.7.4"
-  sha256 arm:   "bbce0d30a3571072d7b52286e82b4385eca0cbecdcd7aa7d5f632751cb4111f2",
-         intel: "f0163869d9c49ae877d5a9af59cbe604edf3f5b22bb9a5ed29274e48e558b5a7"
+  version "0.7.5"
+  sha256 arm:   "f24bb8a0caf6862b9f97ef5affc0722e65717f998353843f013c831227dcc005",
+         intel: "0a4e18f2ab940f456f038e661d85a08be3c6777fa89f36518c1ba1b62f3c4914"
 
   url "https://github.com/weihyo/ropy/releases/download/#{version}/ropy-#{arch}-apple-darwin.dmg"
   name "Ropy"
